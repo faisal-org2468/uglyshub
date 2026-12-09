@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold-50: #fff8e1;
+  --color-gold-100: #ffecb3;
+  --color-gold-300: #ffd166;
+  --color-gold-400: #f5c542;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b8912a;
+  --font-display: "Georgia", serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: #050505;
+  color: #f7ecd0;
+  overflow-x: hidden;
+}
+::selection { background: #d4af37; color: #000; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#8a6d2b, #d4af37, #8a6d2b); border-radius: 99px; border: 2px solid #0a0a0a; }
+
+/* ---- glass neumorphism ---- */
+.glass {
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025) 55%, rgba(212,175,55,.06));
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255,209,102,.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -1px 0 rgba(0,0,0,.6),
+    12px 12px 32px rgba(0,0,0,.65),
+    -8px -8px 24px rgba(212,175,55,.07);
+}
+.glass-deep {
+  background: linear-gradient(145deg, rgba(30,28,20,.92), rgba(8,8,8,.96));
+  border: 1px solid rgba(212,175,55,.25);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 18px 18px 40px rgba(0,0,0,.75), -10px -10px 30px rgba(212,175,55,.08);
+  backdrop-filter: blur(20px);
+}
+.neu-inset {
+  background: linear-gradient(145deg, #111008, #1a170e);
+  box-shadow: inset 6px 6px 14px rgba(0,0,0,.9), inset -6px -6px 14px rgba(212,175,55,.12), 0 1px 0 rgba(255,255,255,.08);
+}
+.gold-text {
+  background: linear-gradient(105deg, #8a6d2b 0%, #d4af37 22%, #fff3b0 42%, #f5c542 58%, #9a7b24 78%, #ffec9a 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine-text 5s linear infinite;
+}
+@keyframes shine-text { to { background-position: 200% center; } }
+
+.gold-btn {
+  background: linear-gradient(135deg, #f9dc7a, #d4af37 45%, #9a7b24);
+  color: #0a0800;
+  box-shadow: 0 10px 30px rgba(212,175,55,.35), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 0 rgba(0,0,0,.25);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s;
+}
+.gold-btn:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.08); box-shadow: 0 16px 40px rgba(212,175,55,.5), inset 0 1px 0 rgba(255,255,255,.8); }
+.gold-btn:active { transform: translateY(1px) scale(.98); }
+
+.dither-bg {
+  background-image: radial-gradient(rgba(212,175,55,.55) 1px, transparent 1.4px), radial-gradient(rgba(212,175,55,.28) 1px, transparent 1.4px);
+  background-size: 10px 10px, 6px 6px;
+  background-position: 0 0, 3px 5px;
+}
+
+/* ---- scroll reveal ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(46px) scale(.975);
+  filter: blur(6px);
+  transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1), filter .9s;
+  will-change: opacity, transform, filter;
+}
+.reveal-left { transform: translateX(-56px) scale(.98); }
+.reveal-right { transform: translateX(56px) scale(.98); }
+.reveal-zoom { transform: scale(.88) translateY(20px); }
+.reveal.is-visible {
+  opacity: 1; transform: translate(0,0) scale(1); filter: blur(0);
+}
+
+/* ---- dither explosion ---- */
+@keyframes dither-burst {
+  0% { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(.15); opacity: 0; }
+}
+@keyframes shockwave {
+  0% { transform: scale(.25); opacity: .9; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+@keyframes logo-pop {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.22) rotate(-4deg); }
+  65% { transform: scale(.92) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.logo-pop { animation: logo-pop .55s cubic-bezier(.22,1.4,.36,1); }
+.dither-particle {
+  position: absolute; left: 50%; top: 50%;
+  pointer-events: none;
+  animation: dither-burst 900ms cubic-bezier(.17,.84,.44,1) forwards;
+}
+.shock-ring {
+  position: absolute; left: 50%; top: 50%;
+  width: 56px; height: 56px; margin: -28px 0 0 -28px;
+  border-radius: 999px; border: 2px dotted #f5c542;
+  pointer-events: none;
+  animation: shockwave .7s ease-out forwards;
+}
+
+/* ---- misc anims ---- */
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.floaty { animation: floaty 5s ease-in-out infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 22s linear infinite; }
+@keyframes pulse-glow { 0%,100% { box-shadow: 0 0 0 rgba(212,175,55,0); } 50% { box-shadow: 0 0 36px rgba(212,175,55,.45); } }
+.pulse-glow { animation: pulse-glow 2.6s ease-in-out infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 14s linear infinite; }
+@keyframes intro-out {
+  0% { opacity: 1; transform: scale(1); filter: blur(0); }
+  100% { opacity: 0; transform: scale(1.12); filter: blur(14px); }
+}
+.intro-out { animation: intro-out .7s cubic-bezier(.5,0,.8,.4) forwards; pointer-events: none; }
+@keyframes ticker-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.ticker-in { animation: ticker-in .45s ease both; }
+
+/* before/after handle */
+.ba-handle { touch-action: none; cursor: ew-resize; }
+input[type="range"].gold-range { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 99px; background: linear-gradient(90deg,#3a2f0d,#d4af37); outline: none; }
+input[type="range"].gold-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff6c9, #d4af37 60%, #8a6d2b);
+  border: 2px solid #0a0a0a; box-shadow: 0 4px 14px rgba(0,0,0,.7), 0 0 0 2px rgba(212,175,55,.5); cursor: pointer;
+}
+input[type="range"].gold-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #d4af37; border: 2px solid #000; cursor: pointer; }

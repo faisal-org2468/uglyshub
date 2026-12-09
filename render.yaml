@@ -1,0 +1,30 @@
+# Ugly's Hub — Render deployment (Blueprint)
+# Option A (recommended): Web service (this app) + Render Postgres.
+# Option B: Deploy the web service only and point DATABASE_URL at any Postgres
+#           (Neon / Supabase / Railway). The app auto-creates tables + seeds on first boot.
+services:
+  - type: web
+    name: uglyshub
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: ADMIN_EMAIL
+        value: admin@uglyshub.com
+      - key: ADMIN_PASSWORD
+        value: uglygold2026
+        generateValue: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: uglyshub-db
+          property: connectionString
+
+databases:
+  - name: uglyshub-db
+    plan: free
